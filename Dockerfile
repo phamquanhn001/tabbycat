@@ -43,3 +43,4 @@ RUN chmod a+rx /tcd /tcd/tabbycat /tcd/tabbycat/staticfiles /tcd/tabbycat/static
     && chmod a+r /tcd/tabbycat/staticfiles/root/robots.txt \
                  /tcd/tabbycat/staticfiles/root/favicon.ico \
                  /tcd/tabbycat/staticfiles/root/navigatorPush.service.js
+CMD ["/bin/sh", "-c", "python ./tabbycat/manage.py migrate --noinput && python ./tabbycat/manage.py runserver 0.0.0.0:$PORT"]
