@@ -3,21 +3,37 @@
 # ==============================================================================
 
 import os
+from urllib.parse import urlparse
 
 from .postgres_channels_cache import postgres_channel_layers, postgres_database_cache
 
 ALLOWED_HOSTS = ['*']
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'tabbycat',
-        'USER': 'tabbycat',
-        'PASSWORD': 'tabbycat',
-        'HOST': 'db',
-        'PORT': 5432,  # Non-standard to prevent collisions,
-    },
-}
+database_url = os.environ.get('DATABASE_URL')
+if database_url:
+    parsed = urlparse(database_url)
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': parsed.path.lstrip('/'),
+            'USER': parsed.username,
+            'PASSWORD': parsed.password,
+            'HOST': parsed.hostname,
+            'PORT': parsed.port or 5432,
+            'OPTIONS': {'sslmode': 'require'},
+        },
+    }
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': 'tabbycat',
+            'USER': 'tabbycat',
+            'PASSWORD': 'tabbycat',
+            'HOST': 'db',
+            'PORT': 5432,  # Non-standard to prevent collisions,
+        },
+    }
 
 if os.environ.get('TABBYCAT_USE_REDIS_CHANNELS_CACHE', '').lower() in ('1', 'true', 'yes'):
     redis_url = os.environ.get('REDIS_URL', 'redis://redis:6379')
