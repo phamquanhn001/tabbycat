@@ -60,3 +60,16 @@ if os.environ.get('TABBYCAT_USE_REDIS_CHANNELS_CACHE', '').lower() in ('1', 'tru
 else:
     CACHES = postgres_database_cache()
     CHANNEL_LAYERS = postgres_channel_layers(DATABASES['default'])
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://nobo26.onrender.com',
+]
+if os.environ.get('CSRF_TRUSTED_ORIGINS'):
+    extra_origins = [
+        origin.strip()
+        for origin in os.environ['CSRF_TRUSTED_ORIGINS'].split(',')
+        if origin.strip()
+    ]
+    CSRF_TRUSTED_ORIGINS.extend(extra_origins)
+
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
