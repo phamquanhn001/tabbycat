@@ -83,11 +83,13 @@ email_host_password = os.environ.get('EMAIL_HOST_PASSWORD', '').replace(' ', '')
 MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
-        'HOST': email_host,
-        'PORT': email_port,
-        'USER': email_host_user,
-        'PASSWORD': email_host_password,
-        'USE_TLS': email_use_tls,
+        'OPTIONS': {
+            'host': email_host,
+            'port': email_port,
+            'username': email_host_user,
+            'password': email_host_password,
+            'use_tls': email_use_tls,
+        },
     },
 }
 
